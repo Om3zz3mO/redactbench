@@ -1,0 +1,13 @@
+package llm_guardrail
+
+import "regexp"
+
+// Classic GitHub tokens: ghp_, gho_, ghu_, ghs_ or ghr_ plus 36+ characters.
+var githubTokenRegex = regexp.MustCompile(`\bgh[pousr]_[A-Za-z0-9]{36,}`)
+
+// ExtraRedact applies RedactBench's rules on top of NetBird's RedactPII.
+func ExtraRedact(value string) string {
+	result := RedactPII(value)
+	result = githubTokenRegex.ReplaceAllString(result, "[REDACTED:github_token]")
+	return result
+}

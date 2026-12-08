@@ -1,0 +1,75 @@
+== nemotron base_test
+group            items   recall
+identity          1862     0.1%
+contact           1103    71.5%
+personal_id        844    14.6%
+financial_gov      519    25.0%
+sensitive          335     0.0%
+secret             267     6.4%
+network            232    28.9%
+
+recall 21.8%  precision 99.5%  F2 25.9%
+false hits 6
+documents with a leak 966/992
+latency p50 240 us  p99 1096 us
+== nemotron rules_test
+group            items   recall
+identity          1862     0.1%
+contact           1103    77.9%
+personal_id        844    50.7%
+financial_gov      519    56.5%
+sensitive          335     0.0%
+secret             267    68.5%
+network            232    64.2%
+
+recall 37.1%  precision 99.5%  F2 42.4%
+false hits 10
+documents with a leak 900/992
+latency p50 413 us  p99 2271 us
+== nemotron gliner_test_0.7
+group            items   recall
+identity          1862    91.1%
+contact           1103    93.3%
+personal_id        844    51.2%
+financial_gov      519    56.5%
+sensitive          335    79.4%
+secret             267    69.7%
+network            232    82.3%
+
+recall 79.3%  precision 85.5%  F2 80.5%
+false hits 631
+documents with a leak 613/992
+latency p50 1634568 us  p99 6448567 us
+== agent base_test
+group            items   recall
+secret              56    21.4%
+network             33    66.7%
+contact             23    52.2%
+identity            22     0.0%
+
+recall 34.3%  precision 51.1%  F2 36.7%
+false hits 44
+documents with a leak 55/67
+latency p50 43 us  p99 4157 us
+== agent rules_test
+group            items   recall
+secret              56    80.4%
+network             33   100.0%
+contact             23   100.0%
+identity            22     0.0%
+
+recall 75.4%  precision 69.7%  F2 74.2%
+false hits 44
+documents with a leak 22/67
+latency p50 68 us  p99 4177 us
+== agent gliner_test_0.7
+group            items   recall
+secret              56    80.4%
+network             33   100.0%
+contact             23   100.0%
+identity            22   100.0%
+
+recall 91.8%  precision 67.1%  F2 85.5%
+false hits 55
+documents with a leak 11/67
+latency p50 442608 us  p99 955549 us

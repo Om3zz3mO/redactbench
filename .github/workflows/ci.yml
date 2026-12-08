@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      NETBIRD_DIR: /tmp/netbird
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Fetch the pinned NetBird commit
+        run: |
+          git init -q "$NETBIRD_DIR"
+          git -C "$NETBIRD_DIR" fetch -q --depth 1 https://github.com/netbirdio/netbird.git "$(cat NETBIRD_COMMIT)"
+          git -C "$NETBIRD_DIR" checkout -q FETCH_HEAD
+      - run: pip install -r requirements-ci.txt
+      - run: bash harness/build.sh
+      - run: pytest -q

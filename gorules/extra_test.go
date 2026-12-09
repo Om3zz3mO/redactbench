@@ -31,7 +31,7 @@ func TestExtraSkKey(t *testing.T) {
 
 		out := ExtraRedact("use " + key + " now")
 
-		assert.Equal(t, "use [REDACTED:OpenAI_key] now", out)
+		assert.Equal(t, "use [REDACTED:openai_key] now", out)
 		assert.NotContains(t, out, key)
 	}
 }
@@ -39,6 +39,19 @@ func TestExtraSkKey(t *testing.T) {
 
 func TestExtraSkKeyIgnoresWords(t *testing.T) {
 	in := "task-aabbccddabcdddccbbaa" // contains "task-" followed by 20+ letters or hyphens
+
+	assert.Equal(t, in, ExtraRedact(in))
+}
+
+
+func TestExtraURLPassword(t *testing.T) {
+	out := ExtraRedact("DB is postgres://admin:FakePass123@db:5432/prod")
+
+	assert.Equal(t, "DB is postgres://admin:[REDACTED:url_password]@db:5432/prod", out)
+}
+
+func TestExtraURLPasswordIgnoresPlainURL(t *testing.T) {
+	in := "https://example.com:8080/path" // a URL with a port but no password
 
 	assert.Equal(t, in, ExtraRedact(in))
 }

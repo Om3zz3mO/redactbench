@@ -21,3 +21,24 @@ func TestExtraGitHubTokenTooShort(t *testing.T) {
 
 	assert.Equal(t, in, ExtraRedact(in))
 }
+
+
+func TestExtraSkKey(t *testing.T) {
+	prefixes := []string{"sk-", "sk-proj-", "sk-svcacct-"}
+
+	for _, prefix := range prefixes {
+		key := prefix + strings.Repeat("Ab3d", 10) // fake, 40 characters
+
+		out := ExtraRedact("use " + key + " now")
+
+		assert.Equal(t, "use [REDACTED:OpenAI_key] now", out)
+		assert.NotContains(t, out, key)
+	}
+}
+
+
+func TestExtraSkKeyIgnoresWords(t *testing.T) {
+	in := "task-aabbccddabcdddccbbaa" // contains "task-" followed by 20+ letters or hyphens
+
+	assert.Equal(t, in, ExtraRedact(in))
+}

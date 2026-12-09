@@ -23,7 +23,7 @@ Add a line here when a change is finished, not when it is planned.
 
 ### Parity (dev set)
 
-- Nemotron dev: 996 of 1,000 records identical between Python and Go before the API key change; the remaining differences were two dotted-token leaks and two single-space differences.
+- Nemotron dev: 998 of 1,000 records identical between Python and Go before the API key change; the remaining differences were two dotted-token leaks and two single-space differences.
 - Go pipeline scores 38.0% recall and 98.4% precision on Nemotron dev, matching the Python pipeline.
 
 ## [v1] - 2026-12-08 - "Measuring the gap"

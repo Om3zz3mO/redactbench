@@ -21,6 +21,7 @@ Add a line here when a change is finished, not when it is planned.
 ### Fixed
 
 - Go rules now run before NetBird's redactor. Before, NetBird could hide part of a number first (for example `+1 (709) 585-2348` became `+1 [REDACTED:phone]`), leaving the rest of the value unmatched.
+- Stop cookie rule matching inside its own marker
 
 ### Parity (dev set)
 

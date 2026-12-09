@@ -235,3 +235,9 @@ func TestExtraIsIdempotent(t *testing.T) {
 		assert.Equal(t, once, ExtraRedact(once), "second pass changed %q", in)
 	}
 }
+
+func TestExtraCookieDoesNotReachPastExistingMarker(t *testing.T) {
+	in := "the http cookie [REDACTED:cookie]; Domain=.example.org; Expires=Sat"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}

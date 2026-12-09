@@ -32,7 +32,7 @@ RULES = {
     "api_key_field": r"(?i)\bapi[ _\-]key\b[\s:*|]*(?:is\s+)?(?P<v>[A-Za-z0-9_.\-]{20,})",
     "password_word": r"(?i)\bpassword\b[\s:*|]+(?:is\s+)?"
                      r"(?P<v>[^\s\"',;<>]*[0-9$@#!%^&][^\s\"',;<>]*)",
-    "cookie": r"(?i)\bcookie\b[^\n=]{0,20}?\s(?P<v>[A-Za-z_][\w\-]*=[^\s;,]{6,})",
+    "cookie": r"(?i)\bcookie\b[^\n=\[\]]{0,20}?\s(?P<v>[A-Za-z_][\w\-]*=[^\s;,]{6,})",
     "phone_field": r"(?i)(?:\bphone(?:\s+number)?\b|\breached\s+at\b)[\s:*|]*"
                    r"(?P<v>\(?\d{2,5}\)?(?:[ .\-]\d{2,5}){1,3})\b",
 }

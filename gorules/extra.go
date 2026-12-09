@@ -15,7 +15,7 @@ var intlPhoneRegex = regexp.MustCompile(`\+\d{1,3}[ .\-]?\(?\d{2,5}\)?(?:[ .\-]?
 var idFieldRegex = regexp.MustCompile(`(?i)(\b(?:customer\s+id|employee\s+id|account\s+(?:number|no\.?)|routing\s+number|medical\s+record\s+number)\b[\s:*|#]*(?:is\s+)?)[A-Z0-9\-]*\d[A-Z0-9\-]*`)
 var apiKeyFieldRegex = regexp.MustCompile(`(?i)(\bapi[ _\-]key\b[\s:*|]*(?:is\s+)?)[A-Za-z0-9_.\-]{20,}`)
 var passwordWordRegex = regexp.MustCompile(`(?i)(\bpassword\b[\s:*|]+(?:is\s+)?)[^\s"',;<>]*[0-9$@#!%^&][^\s"',;<>]*`)
-var cookieRegex = regexp.MustCompile(`(?i)(\bcookie\b[^\n=]{0,20}?\s)[A-Za-z_][\w\-]*=[^\s;,]{6,}`)
+var cookieRegex = regexp.MustCompile(`(?i)(\bcookie\b[^\n=\[\]]{0,20}?\s)[A-Za-z_][\w\-]*=[^\s;,]{6,}`)
 var phoneFieldRegex = regexp.MustCompile(`(?i)((?:\bphone(?:\s+number)?\b|\breached\s+at\b)[\s:*|]*)\(?\d{2,5}\)?(?:[ .\-]\d{2,5}){1,3}\b`)
 
 func ExtraRedact(value string) string {

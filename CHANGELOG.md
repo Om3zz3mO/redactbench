@@ -4,7 +4,10 @@ All notable changes to RedactBench are recorded here. Newest release first.
 
 ## [Unreleased] - v2: "Rules in Go"
 
-Add a line here when a change is finished, not when it is planned.
+- Go version of the GitHub token rule, with tests.
+- Go versions of the GitHub token, `sk-` key and URL password rules, with tests.
+- Go versions of the password field, with tests
+- go versions of the mac and ipv6 fields, with tests
 
 ### Added
 

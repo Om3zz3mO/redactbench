@@ -55,3 +55,17 @@ func TestExtraURLPasswordIgnoresPlainURL(t *testing.T) {
 
 	assert.Equal(t, in, ExtraRedact(in))
 }
+
+
+func TestExtraPasswordField(t *testing.T) {
+	out := ExtraRedact("password: Fake#12345")
+
+	assert.Equal(t, "password: [REDACTED:password]", out)
+}
+
+
+func TestExtraPasswordFieldIgnoresPolicyText(t *testing.T) {
+	in := "our password policy changed" // the sentence that must not change
+
+	assert.Equal(t, in, ExtraRedact(in))
+}

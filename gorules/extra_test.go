@@ -93,3 +93,28 @@ func TestExtraIpv6IgnoresLib(t *testing.T) {
 
 	assert.Equal(t, in, ExtraRedact(in))
 }
+
+
+func TestExtraCurlUser(t *testing.T) {
+	out := ExtraRedact("curl -u deploy:Fake123 http://x/health")
+
+	assert.Equal(t, "curl -u deploy:[REDACTED:curl_password] http://x/health", out)
+}
+
+func TestExtraCurlUserIgnoresSortFlag(t *testing.T) {
+	in := "sort -u file.txt"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}
+
+func TestExtraPinCVV(t *testing.T) {
+	out := ExtraRedact("card cvv 952 expires")
+
+	assert.Equal(t, "card cvv [REDACTED:pin_cvv] expires", out)
+}
+
+func TestExtraPinCVVIgnoresPinned(t *testing.T) {
+	in := "we pinned the release 20241209" // "pinned" has no word boundary after "pin"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}

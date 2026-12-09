@@ -13,13 +13,13 @@ var curlUserRegex = regexp.MustCompile(`(\s-u\s+[^\s:]+:)\S+`)
 var pinCVVRegex = regexp.MustCompile(`(?i)(\b(?:pin|cvv|cvc)\b[^\d\n]{0,15})\d{3,6}\b`)
 var intlPhoneRegex = regexp.MustCompile(`\+\d{1,3}[ .\-]?\(?\d{2,5}\)?(?:[ .\-]?\d{2,5}){1,3}\b`)
 var idFieldRegex = regexp.MustCompile(`(?i)(\b(?:customer\s+id|employee\s+id|account\s+(?:number|no\.?)|routing\s+number|medical\s+record\s+number)\b[\s:*|#]*(?:is\s+)?)[A-Z0-9\-]*\d[A-Z0-9\-]*`)
-var apiKeyFieldRegex = regexp.MustCompile(`(?i)(\bapi[ _\-]key\b[\s:*|]*(?:is\s+)?)[A-Za-z0-9_\-]{20,}`)
+var apiKeyFieldRegex = regexp.MustCompile(`(?i)(\bapi[ _\-]key\b[\s:*|]*(?:is\s+)?)[A-Za-z0-9_.\-]{20,}`)
 var passwordWordRegex = regexp.MustCompile(`(?i)(\bpassword\b[\s:*|]+)[^\s"',;<>]*[0-9$@#!%^&][^\s"',;<>]*`)
 var cookieRegex = regexp.MustCompile(`(?i)(\bcookie\b[^\n=]{0,20}?\s)[A-Za-z_][\w\-]*=[^\s;,]{6,}`)
 var phoneFieldRegex = regexp.MustCompile(`(?i)((?:\bphone(?:\s+number)?\b|\breached\s+at\b)[\s:*|]*)\(?\d{2,5}\)?(?:[ .\-]\d{2,5}){1,3}\b`)
 
 func ExtraRedact(value string) string {
-	result := RedactPII(value)
+	result := value
 	result = githubTokenRegex.ReplaceAllString(result, "[REDACTED:github_token]")
 	result = skKeyRegex.ReplaceAllString(result, "[REDACTED:openai_key]")
 	result = urlPasswordRegex.ReplaceAllString(result, "${1}[REDACTED:url_password]${2}")
@@ -34,5 +34,5 @@ func ExtraRedact(value string) string {
 	result = passwordWordRegex.ReplaceAllString(result, "${1}[REDACTED:password]")
 	result = cookieRegex.ReplaceAllString(result, "${1}[REDACTED:cookie]")
 	result = phoneFieldRegex.ReplaceAllString(result, "${1}[REDACTED:phone]")
-	return result
+	return RedactPII(result)
 }

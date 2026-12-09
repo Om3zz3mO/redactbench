@@ -190,3 +190,15 @@ func TestExtraPhoneFieldIgnoresText(t *testing.T) {
 
 	assert.Equal(t, in, ExtraRedact(in))
 }
+
+func TestExtraAPIKeyFieldKeepsDottedToken(t *testing.T) {
+	out := ExtraRedact("API key abcdefghij.abcdefghij.abcdefghij here")
+
+	assert.Equal(t, "API key [REDACTED:api_key] here", out)
+}
+
+func TestExtraPhoneWithCountryCodeBeatsNetBirdOrder(t *testing.T) {
+	out := ExtraRedact("Fax Number: +1 (709) 585-2348")
+
+	assert.Equal(t, "Fax Number: [REDACTED:phone]", out)
+}

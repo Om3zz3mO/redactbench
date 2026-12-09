@@ -4,16 +4,27 @@ All notable changes to RedactBench are recorded here. Newest release first.
 
 ## [Unreleased] - v2: "Rules in Go"
 
-- Go version of the GitHub token rule, with tests.
-- Go versions of the GitHub token, `sk-` key and URL password rules, with tests.
-- Go versions of the password field, with tests
-- go versions of the mac and ipv6 fields, with tests
+Add a line here when a change is finished, not when it is planned.
 
 ### Added
 
+- Go versions of all 14 extra rules (`gorules/`), each with a test that should match and one that should not.
+- `ExtraRedact`: runs the Go rules, then NetBird's own `RedactPII`.
+- `harness/build_extra.sh` and `harness/extra_main.go` to build and run the Go pipeline.
+- `eval/parity.py` to compare the Python and Go pipelines on the same records.
+
 ### Changed
 
+- The `API key` rule now accepts dots in the key value, so tokens such as JWTs are hidden in full (Python and Go).
+
 ### Fixed
+
+- Go rules now run before NetBird's redactor. Before, NetBird could hide part of a number first (for example `+1 (709) 585-2348` became `+1 [REDACTED:phone]`), leaving the rest of the value unmatched.
+
+### Parity (dev set)
+
+- Nemotron dev: 996 of 1,000 records identical between Python and Go before the API key change; the remaining differences were two dotted-token leaks and two single-space differences.
+- Go pipeline scores 38.0% recall and 98.4% precision on Nemotron dev, matching the Python pipeline.
 
 ## [v1] - 2026-12-08 - "Measuring the gap"
 

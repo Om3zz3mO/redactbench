@@ -11,8 +11,13 @@ var macRegex = regexp.MustCompile(`\b(?:[0-9A-Fa-f]{2}[:\-]){5}[0-9A-Fa-f]{2}\b`
 var ipv6Regex = regexp.MustCompile(`\b\b(?:(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}|(?:[0-9A-Fa-f]{1,4}:){1,6}:(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4}){0,5})?)`)
 var curlUserRegex = regexp.MustCompile(`(\s-u\s+[^\s:]+:)\S+`)
 var pinCVVRegex = regexp.MustCompile(`(?i)(\b(?:pin|cvv|cvc)\b[^\d\n]{0,15})\d{3,6}\b`)
+var intlPhoneRegex = regexp.MustCompile(`\+\d{1,3}[ .\-]?\(?\d{2,5}\)?(?:[ .\-]?\d{2,5}){1,3}\b`)
+var idFieldRegex = regexp.MustCompile(`(?i)(\b(?:customer\s+id|employee\s+id|account\s+(?:number|no\.?)|routing\s+number|medical\s+record\s+number)\b[\s:*|#]*(?:is\s+)?)[A-Z0-9\-]*\d[A-Z0-9\-]*`)
+var apiKeyFieldRegex = regexp.MustCompile(`(?i)(\bapi[ _\-]key\b[\s:*|]*(?:is\s+)?)[A-Za-z0-9_\-]{20,}`)
+var passwordWordRegex = regexp.MustCompile(`(?i)(\bpassword\b[\s:*|]+)[^\s"',;<>]*[0-9$@#!%^&][^\s"',;<>]*`)
+var cookieRegex = regexp.MustCompile(`(?i)(\bcookie\b[^\n=]{0,20}?\s)[A-Za-z_][\w\-]*=[^\s;,]{6,}`)
+var phoneFieldRegex = regexp.MustCompile(`(?i)((?:\bphone(?:\s+number)?\b|\breached\s+at\b)[\s:*|]*)\(?\d{2,5}\)?(?:[ .\-]\d{2,5}){1,3}\b`)
 
-// ExtraRedact applies RedactBench's rules on top of NetBird's RedactPII.
 func ExtraRedact(value string) string {
 	result := RedactPII(value)
 	result = githubTokenRegex.ReplaceAllString(result, "[REDACTED:github_token]")
@@ -23,5 +28,11 @@ func ExtraRedact(value string) string {
 	result = ipv6Regex.ReplaceAllString(result, "[REDACTED:ipv6]")
 	result = curlUserRegex.ReplaceAllString(result, "${1}[REDACTED:curl_password]")
 	result = pinCVVRegex.ReplaceAllString(result, "${1}[REDACTED:pin_cvv]")
+	result = intlPhoneRegex.ReplaceAllString(result, "[REDACTED:phone]")
+	result = idFieldRegex.ReplaceAllString(result, "${1}[REDACTED:id]")
+	result = apiKeyFieldRegex.ReplaceAllString(result, "${1}[REDACTED:api_key]")
+	result = passwordWordRegex.ReplaceAllString(result, "${1}[REDACTED:password]")
+	result = cookieRegex.ReplaceAllString(result, "${1}[REDACTED:cookie]")
+	result = phoneFieldRegex.ReplaceAllString(result, "${1}[REDACTED:phone]")
 	return result
 }

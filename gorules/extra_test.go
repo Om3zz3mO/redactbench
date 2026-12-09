@@ -118,3 +118,75 @@ func TestExtraPinCVVIgnoresPinned(t *testing.T) {
 
 	assert.Equal(t, in, ExtraRedact(in))
 }
+
+func TestExtraIntlPhone(t *testing.T) {
+	out := ExtraRedact("call me on +91 98765 43210 today")
+
+	assert.Equal(t, "call me on [REDACTED:phone] today", out)
+}
+
+func TestExtraIntlPhoneIgnoresPlainNumber(t *testing.T) {
+	in := "we sold 5 + 3 items for 98765"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}
+
+func TestExtraIDField(t *testing.T) {
+	out := ExtraRedact("**Customer ID:** 23USR01928")
+
+	assert.Equal(t, "**Customer ID:** [REDACTED:id]", out)
+}
+
+func TestExtraIDFieldIgnoresFieldWithoutValue(t *testing.T) {
+	in := "the customer ID field is required"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}
+
+func TestExtraAPIKeyField(t *testing.T) {
+	out := ExtraRedact("Enter the API key read_dev_7PvKjx9tQ8xD2y0Lzr345 here")
+
+	assert.Equal(t, "Enter the API key [REDACTED:api_key] here", out)
+}
+
+func TestExtraAPIKeyFieldIgnoresShortValue(t *testing.T) {
+	in := "an api key is needed"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}
+
+func TestExtraPasswordWord(t *testing.T) {
+	out := ExtraRedact("The password River99$ was shared")
+
+	assert.Equal(t, "The password [REDACTED:password] was shared", out)
+}
+
+func TestExtraPasswordWordIgnoresPlainWords(t *testing.T) {
+	in := "choose a strong password carefully"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}
+
+func TestExtraCookie(t *testing.T) {
+	out := ExtraRedact("the http cookie user_session=qw98fj3k65 expired")
+
+	assert.Equal(t, "the http cookie [REDACTED:cookie] expired", out)
+}
+
+func TestExtraCookieIgnoresPolicyText(t *testing.T) {
+	in := "accept the cookie policy today"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}
+
+func TestExtraPhoneField(t *testing.T) {
+	out := ExtraRedact("Phone: 09-775-2948")
+
+	assert.Equal(t, "Phone: [REDACTED:phone]", out)
+}
+
+func TestExtraPhoneFieldIgnoresText(t *testing.T) {
+	in := "phone support is open"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}

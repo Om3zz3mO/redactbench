@@ -69,3 +69,27 @@ func TestExtraPasswordFieldIgnoresPolicyText(t *testing.T) {
 
 	assert.Equal(t, in, ExtraRedact(in))
 }
+
+func TestExtraMac(t *testing.T) {
+	out := ExtraRedact("device aa:bb:cc:dd:ee:ff offline")
+
+	assert.Equal(t, "device [REDACTED:mac] offline", out)
+}
+
+func TestExtraMacIgnoresTime(t *testing.T) {
+	in := "meeting at 12:30:45"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}
+
+func TestExtraIpv6(t *testing.T) {
+	out := ExtraRedact("server at fd00::1ff:fe23:4567 is down")
+	
+	assert.Equal(t, "server at [REDACTED:ipv6] is down", out)
+}
+
+func TestExtraIpv6IgnoresLib(t *testing.T) {
+	in := "std::vector is empty"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}

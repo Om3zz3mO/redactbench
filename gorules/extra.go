@@ -7,6 +7,8 @@ var githubTokenRegex = regexp.MustCompile(`\bgh[pousr]_[A-Za-z0-9]{36,}`)
 var skKeyRegex = regexp.MustCompile(`\bsk-[A-Za-z0-9_-]{20,}`)
 var urlPasswordRegex = regexp.MustCompile(`(://[^\s:/@]*:)[^\s/@]+(@)`)
 var passwordFieldRegex = regexp.MustCompile(`(?i)((?:password|passwd|pwd)["']?(?:\s*[:=]\s*|\s+is\s+)["']?)[^\s"',;<>]{4,}`)
+var macRegex = regexp.MustCompile(`\b(?:[0-9A-Fa-f]{2}[:\-]){5}[0-9A-Fa-f]{2}\b`)
+var ipv6Regex = regexp.MustCompile(`\b\b(?:(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}|(?:[0-9A-Fa-f]{1,4}:){1,6}:(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4}){0,5})?)`)
 
 // ExtraRedact applies RedactBench's rules on top of NetBird's RedactPII.
 func ExtraRedact(value string) string {
@@ -15,5 +17,7 @@ func ExtraRedact(value string) string {
 	result = skKeyRegex.ReplaceAllString(result, "[REDACTED:openai_key]")
 	result = urlPasswordRegex.ReplaceAllString(result, "${1}[REDACTED:url_password]${2}")
 	result = passwordFieldRegex.ReplaceAllString(result, "${1}[REDACTED:password]")
+	result = macRegex.ReplaceAllString(result, "[REDACTED:mac]")
+	result = ipv6Regex.ReplaceAllString(result, "[REDACTED:ipv6]")
 	return result
 }

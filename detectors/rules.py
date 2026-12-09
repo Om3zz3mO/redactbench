@@ -17,7 +17,7 @@ RULES = {
     "github_token": r"\bgh[pousr]_[A-Za-z0-9]{36,}",
     "sk_key": r"\bsk-[A-Za-z0-9_\-]{20,}",
     "url_password": r"://[^\s:/@]*:(?P<v>[^\s/@]+)@",
-    "curl_user": r"\s-u\s+[^\s:]+:(?P<v>\S+)",
+    "curl_user": r"\s-u\s+[^\s:\[]+:(?P<v>\S+)",
     "password_field": r"(?i)(?:password|passwd|pwd)[\"']?\s*[:=]\s*"
                       r"[\"']?(?P<v>[^\s\"',;<>]{4,})",
     "pin_cvv": r"(?i)\b(?:pin|cvv|cvc)\b[^\d\n]{0,15}(?P<v>\d{3,6})\b",

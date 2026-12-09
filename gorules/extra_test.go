@@ -215,3 +215,23 @@ func TestExtraPasswordIsValue(t *testing.T) {
 
 	assert.Equal(t, "the password is [REDACTED:password] now", out)
 }
+
+func TestExtraCurlUserIgnoresExistingMarker(t *testing.T) {
+	in := "run curl -u [REDACTED:phone] now"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}
+
+func TestExtraIsIdempotent(t *testing.T) {
+	inputs := []string{
+		"Draft a reply to Neha (neha@example.com, +91 98418 58398). password: Fake#12345",
+		"curl -u deploy:Fake123 http://x/health",
+		"postgres://admin:FakePass123@db:5432/prod and aa:bb:cc:dd:ee:ff",
+		"**Customer ID:** 23USR01928 and the http cookie user_session=qw98fj3k65",
+	}
+	for _, in := range inputs {
+		once := ExtraRedact(in)
+
+		assert.Equal(t, once, ExtraRedact(once), "second pass changed %q", in)
+	}
+}

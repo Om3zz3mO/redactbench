@@ -18,7 +18,7 @@ RULES = {
     "sk_key": r"\bsk-[A-Za-z0-9_\-]{20,}",
     "url_password": r"://[^\s:/@]*:(?P<v>[^\s/@]+)@",
     "curl_user": r"\s-u\s+[^\s:]+:(?P<v>\S+)",
-    "password_field": r"(?i)(?:password|passwd|pwd)[\"']?(?:\s*[:=]\s*|\s+is\s+)"
+    "password_field": r"(?i)(?:password|passwd|pwd)[\"']?\s*[:=]\s*"
                       r"[\"']?(?P<v>[^\s\"',;<>]{4,})",
     "pin_cvv": r"(?i)\b(?:pin|cvv|cvc)\b[^\d\n]{0,15}(?P<v>\d{3,6})\b",
     "mac": r"\b(?:[0-9A-Fa-f]{2}[:\-]){5}[0-9A-Fa-f]{2}\b",
@@ -30,7 +30,7 @@ RULES = {
                 r"|routing\s+number|medical\s+record\s+number)\b"
                 r"[\s:*|#]*(?:is\s+)?(?P<v>[A-Z0-9\-]*\d[A-Z0-9\-]*)",
     "api_key_field": r"(?i)\bapi[ _\-]key\b[\s:*|]*(?:is\s+)?(?P<v>[A-Za-z0-9_.\-]{20,})",
-    "password_word": r"(?i)\bpassword\b[\s:*|]+"
+    "password_word": r"(?i)\bpassword\b[\s:*|]+(?:is\s+)?"
                      r"(?P<v>[^\s\"',;<>]*[0-9$@#!%^&][^\s\"',;<>]*)",
     "cookie": r"(?i)\bcookie\b[^\n=]{0,20}?\s(?P<v>[A-Za-z_][\w\-]*=[^\s;,]{6,})",
     "phone_field": r"(?i)(?:\bphone(?:\s+number)?\b|\breached\s+at\b)[\s:*|]*"

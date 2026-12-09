@@ -202,3 +202,16 @@ func TestExtraPhoneWithCountryCodeBeatsNetBirdOrder(t *testing.T) {
 
 	assert.Equal(t, "Fax Number: [REDACTED:phone]", out)
 }
+
+
+func TestExtraPasswordIsPlainWordIgnored(t *testing.T) {
+	in := "Ensure your new password is strong and secure."
+
+	assert.Equal(t, in, ExtraRedact(in))
+}
+
+func TestExtraPasswordIsValue(t *testing.T) {
+	out := ExtraRedact("the password is Sarah1995 now")
+
+	assert.Equal(t, "the password is [REDACTED:password] now", out)
+}

@@ -16,6 +16,7 @@ Add a line here when a change is finished, not when it is planned.
 ### Changed
 
 - The `API key` rule now accepts dots in the key value, so tokens such as JWTs are hidden in full (Python and Go).
+- The "password is" rule now needs a digit or symbol, which removes false hits like "password is strong"
 
 ### Fixed
 

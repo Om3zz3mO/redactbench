@@ -1,0 +1,80 @@
+RedactBench v2 final evaluation
+date:           2026-12-10
+redactbench:    15dc6e5
+netbird commit: 546e65792a409d96fd34662950d2cec014f5a111
+test set:       data/nemotron_test_v2.jsonl (1000 records)
+
+== netbird
+group            items   recall
+identity          1761     0.1%
+contact            966    73.7%
+personal_id        809    13.0%
+financial_gov      544    25.2%
+sensitive          291     0.0%
+secret             266     1.5%
+network            222    33.3%
+
+recall 21.3%  precision 99.4%  F2 25.2%
+false hits 7
+documents with a leak 966/994
+latency p50 214 us  p99 840 us
+
+== rules_python
+group            items   recall
+identity          1761     0.1%
+contact            966    73.7%
+personal_id        809    85.5%
+financial_gov      544    72.8%
+sensitive          291     0.0%
+secret             266    62.0%
+network            222    67.1%
+
+recall 43.5%  precision 99.5%  F2 49.1%
+false hits 11
+documents with a leak 823/994
+latency p50 409 us  p99 1610 us
+
+== rules_go
+group            items   recall
+identity          1761     0.1%
+contact            966    73.7%
+personal_id        809    85.4%
+financial_gov      544    72.6%
+sensitive          291     0.0%
+secret             266    62.0%
+network            222    67.1%
+
+recall 43.5%  precision 99.5%  F2 49.0%
+false hits 11
+documents with a leak 824/994
+latency p50 729 us  p99 4757 us
+
+== model_0.7
+group            items   recall
+identity          1761    89.9%
+contact            966    94.3%
+personal_id        809    85.9%
+financial_gov      544    73.0%
+sensitive          291    80.1%
+secret             266    62.4%
+network            222    76.1%
+
+recall 85.5%  precision 85.8%  F2 85.6%
+false hits 617
+documents with a leak 460/994
+latency p50 1512735 us  p99 5842456 us
+
+== parity: Python rules vs Go rules
+records 1000: identical 988, differ 12, could not align 0
+
+Go hides, Python does not: 0
+
+Python hides, Go does not: 12
+   'g the account number FR72>> 1000 6005 0001 2345 678<<.'
+   '6-3000-6000-0000-1234-567>> <<at Heritage Nat'
+   '. The account number FR72>> 1234 5678 9012 3456<< 78 has been th'
+   'IUzI1NiIsInR5cCI6IkpXVCJ9>>;<< Path=/api; Htt'
+   'Beneficiary Number**: 567>> 892 3410<<\n\n**2. Plan Det'
+   '26\n- Account Number: NL35>> INGB 2829 9876 5432<< 96\n- Payment A'
+   'g the account number FR72>> 2000 7064 5340 7754<< 80, which show'
+   'e via account number CH93>> 2000 0123 4567 8901<< 23, offers com'

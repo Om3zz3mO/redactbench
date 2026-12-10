@@ -2,7 +2,7 @@
 
 All notable changes to RedactBench are recorded here. Newest release first.
 
-## [Unreleased] - v2: "Rules in Go"
+## [v2] - 2026-12-10 - "Rules in Go"
 
 Add a line here when a change is finished, not when it is planned.
 
@@ -12,6 +12,21 @@ Add a line here when a change is finished, not when it is planned.
 - `ExtraRedact`: runs the Go rules, then NetBird's own `RedactPII`.
 - `harness/build_extra.sh` and `harness/extra_main.go` to build and run the Go pipeline.
 - `eval/parity.py` to compare the Python and Go pipelines on the same records.
+- Final evaluation script and results (eval/final_v2.txt)
+
+### Results (Nemotron-PII, 1,000 unseen records)
+
+| Setup | Recall | Precision |
+|---|---|---|
+| NetBird | 21.3% | 99.4% |
+| + rules (Go) | 43.5% | 99.5% |
+| + rules + GLiNER | 85.5% | 85.8% |
+
+### Known limitations
+
+- Values written with spaces (such as spaced IBANs) can leave their last digits.
+- NetBird's phone rule still hides ten-digit identifiers.
+- Go rules add about 0.5 ms median per prompt in this setup.
 
 ### Changed
 

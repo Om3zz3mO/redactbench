@@ -11,8 +11,8 @@ This is an independent project, not affiliated with NetBird.
 | Setup | Recall | Precision | Records with a leak | Median time |
 |---|---|---|---|---|
 | NetBird `RedactPII` | 21.3% | 99.4% | 966 / 994 | 0.21 ms |
-| + 14 rules (Python) | 43.5% | 99.5% | 823 / 994 | 0.41 ms |
-| + 14 rules (Go) | 43.5% | 99.5% | 824 / 994 | 0.73 ms |
+| + 15 rules (Python) | 43.5% | 99.5% | 823 / 994 | 0.41 ms |
+| + 15 rules (Go) | 43.5% | 99.5% | 824 / 994 | 0.73 ms |
 | + rules + GLiNER (0.7) | 85.5% | 85.8% | 460 / 994 | 1.5 s |
 
 | Recall by group | NetBird | + rules | + GLiNER |
@@ -98,3 +98,11 @@ Raw test output is in `eval/test_results.txt`.
 - [Nemotron-PII](https://huggingface.co/datasets/nvidia/Nemotron-PII) by NVIDIA, CC BY 4.0
 - [GLiNER multi PII](https://huggingface.co/urchade/gliner_multi_pii-v1), Apache 2.0
 - [NetBird](https://github.com/netbirdio/netbird)
+
+## License
+
+- `gorules/` and `harness/` are licensed under AGPL-3.0, to match the NetBird `proxy/`
+  package they are built to sit inside.
+- Everything else is MIT.
+- This is an independent project, not affiliated with NetBird. Test data: Nemotron-PII
+  (NVIDIA, CC BY 4.0).

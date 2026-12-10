@@ -36,14 +36,18 @@ two Codespace cores.
 
 ## Method
 
-- **Data:** 1,000 dev and 1,000 test records sampled (seed 42) from the train and test splits of Nemotron-PII.
-- **Tuning:** rules and the GLiNER threshold were chosen on dev only and committed before the test run.
+- **Data:** samples of Nemotron-PII (100,000 synthetic English records per split).
+  - Development: 1,000 records from the train split (seed 42).
+  - v1 test: 1,000 records from the test split (seed 42). Its results were seen in v1, so it is no longer a fair exam.
+  - **Final test:** 1,000 fresh records (seed 2026) that exclude both, from `data/sample_nemotron_v2.py`. A SHA-256 hash of the file (`data/nemotron_test_v2.sha256`) was committed before any v2 result existed, and a test fails if the file changes.
+- **Tuning:** rules and the GLiNER threshold were chosen on development data only.
 - **Scoring:** 40 labels are scored and 15 ignored (`data/labels.py`). An item counts as caught only if fully hidden. Whitespace may remain.
 - **Baseline:** NetBird's real Go function, at the commit in `NETBIRD_COMMIT`.
+- **One-shot final run:** `eval/run_final.sh` checks the hash, runs every setup on the same records and writes `eval/final_v2.txt`. It refuses to run twice.
 
-## Agent-style prompts (stress test, not a real-world rate)
+## Agent-style prompts (v1 stress test, not re-run in v2)
 
-100 generated test prompts such as `.env` files and connection strings.
+100 generated test prompts such as `.env` files and connection strings, measured in v1 with the original 14 Python rules.
 
 | Setup | Recall | Precision | Prompts with a leak |
 |---|---|---|---|
@@ -61,27 +65,49 @@ The same author wrote these prompts and the rules, knowing NetBird's gaps, so th
 - Values written with spaces, such as spaced IBANs, can leave their last digits.
 - Timings come from two Codespace cores and are only indicative.
 - Presidio was not compared.
+- The final test set has now been used once, so the next version needs a fresh one.
+- The Docker image runs the Python rules only (no Go rules, no model).
 
 ## How to read the counts
 
 - **Recall** counts sensitive *items*. One record with ten passwords adds ten items.
-- **Records** are whole texts. Of 1,000 sampled records, 991 contain at least one
-  scored item, so "documents with a leak" is out of 991, not 1,000.
+- **Records** are whole texts. Not every sampled record contains a scored item: 994 of the 1,000 final-test records do (991 in the
+  development set), so "records with a leak" is out of 994, not 1,000.
 - A record leaks if even one scored item is not fully hidden. A record can leak while
   recall is high, because one missed item is enough.
 - Precision counts hidden *spans*, not records.
+
+## What is in the repo
+
+| Folder | Contents |
+|---|---|
+| `gorules/` | The 15 extra rules in Go, with tests (AGPL-3.0) |
+| `harness/` | Go programs that call NetBird's `RedactPII` (and `ExtraRedact`) from JSONL (AGPL-3.0) |
+| `detectors/` | The same rules in Python, and the GLiNER step |
+| `eval/` | Scorer, Python/Go parity check, false-hit and miss listings, final-run script and results |
+| `data/` | Sampling scripts, the label list, and the hash of the frozen test set |
+| `api/` | The small demo web app |
+| `tests/` | Python tests |
+
+## The Go rules
+
+`ExtraRedact` runs the 15 rules, then NetBird's own `RedactPII`. Rules run first because
+NetBird's rules can hide part of a value and leave the rest unmatched. The files in
+`gorules/` are copied into NetBird's `llm_guardrail` package by `harness/build_extra.sh`,
+so NetBird's own tests run next to ours.
 
 ## Run it
 
 In a fresh Codespace:
 
 ```bash
-bash setup.sh
+bash setup.sh                 # clones NetBird at the pinned commit, builds, runs the Python tests
 source .venv/bin/activate
+(cd /workspaces/netbird && GOTOOLCHAIN=auto go test ./proxy/internal/middleware/builtin/llm_guardrail/)
 uvicorn api.app:app --port 8000
 ```
 
-To rebuild the data and dev baseline:
+To rebuild the data and the development results:
 
 ```bash
 python data/sample_nemotron.py
@@ -89,9 +115,13 @@ python data/make_agent_prompts.py
 ./bin/redactcli < data/nemotron_dev.jsonl > data/baseline_dev.jsonl
 python detectors/rules.py data/nemotron_dev.jsonl data/baseline_dev.jsonl data/rules_dev.jsonl
 python eval/score.py data/nemotron_dev.jsonl data/rules_dev.jsonl
+./bin/redactcli_extra < data/nemotron_dev.jsonl > data/go_dev.jsonl
+python eval/parity.py data/nemotron_dev.jsonl data/rules_dev.jsonl data/go_dev.jsonl
 ```
 
-Raw test output is in `eval/test_results.txt`.
+The final test set is not in the repo. `python data/sample_nemotron_v2.py` rebuilds it (after the
+two sampling scripts above) and the hash file shows whether it matches. v1 test output is in
+`eval/test_results.txt` and the v2 final output in `eval/final_v2.txt`.
 
 ## Credits
 

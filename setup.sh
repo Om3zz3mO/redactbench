@@ -13,4 +13,5 @@ source .venv/bin/activate
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt -r requirements-ci.txt
 bash harness/build.sh
+bash harness/build_extra.sh
 pytest -q

@@ -22,7 +22,6 @@ func TestExtraGitHubTokenTooShort(t *testing.T) {
 	assert.Equal(t, in, ExtraRedact(in))
 }
 
-
 func TestExtraSkKey(t *testing.T) {
 	prefixes := []string{"sk-", "sk-proj-", "sk-svcacct-"}
 
@@ -36,13 +35,11 @@ func TestExtraSkKey(t *testing.T) {
 	}
 }
 
-
 func TestExtraSkKeyIgnoresWords(t *testing.T) {
 	in := "task-aabbccddabcdddccbbaa" // contains "task-" followed by 20+ letters or hyphens
 
 	assert.Equal(t, in, ExtraRedact(in))
 }
-
 
 func TestExtraURLPassword(t *testing.T) {
 	out := ExtraRedact("DB is postgres://admin:FakePass123@db:5432/prod")
@@ -56,13 +53,11 @@ func TestExtraURLPasswordIgnoresPlainURL(t *testing.T) {
 	assert.Equal(t, in, ExtraRedact(in))
 }
 
-
 func TestExtraPasswordField(t *testing.T) {
 	out := ExtraRedact("password: Fake#12345")
 
 	assert.Equal(t, "password: [REDACTED:password]", out)
 }
-
 
 func TestExtraPasswordFieldIgnoresPolicyText(t *testing.T) {
 	in := "our password policy changed" // the sentence that must not change
@@ -84,7 +79,7 @@ func TestExtraMacIgnoresTime(t *testing.T) {
 
 func TestExtraIpv6(t *testing.T) {
 	out := ExtraRedact("server at fd00::1ff:fe23:4567 is down")
-	
+
 	assert.Equal(t, "server at [REDACTED:ipv6] is down", out)
 }
 
@@ -93,7 +88,6 @@ func TestExtraIpv6IgnoresLib(t *testing.T) {
 
 	assert.Equal(t, in, ExtraRedact(in))
 }
-
 
 func TestExtraCurlUser(t *testing.T) {
 	out := ExtraRedact("curl -u deploy:Fake123 http://x/health")
@@ -203,7 +197,6 @@ func TestExtraPhoneWithCountryCodeBeatsNetBirdOrder(t *testing.T) {
 	assert.Equal(t, "Fax Number: [REDACTED:phone]", out)
 }
 
-
 func TestExtraPasswordIsPlainWordIgnored(t *testing.T) {
 	in := "Ensure your new password is strong and secure."
 
@@ -242,7 +235,6 @@ func TestExtraCookieDoesNotReachPastExistingMarker(t *testing.T) {
 	assert.Equal(t, in, ExtraRedact(in))
 }
 
-
 func TestExtraIDLabels(t *testing.T) {
 	cases := []struct{ in, want string }{
 		{"the biometric identifier is BIO-5748326198 and", "the biometric identifier is [REDACTED:id] and"},
@@ -280,15 +272,8 @@ func TestExtraIBANIgnoresStandards(t *testing.T) {
 	assert.Equal(t, in, ExtraRedact(in))
 }
 
-
 func TestExtraLabelledValueBeatsIBANRule(t *testing.T) {
 	out := ExtraRedact("your account number FR72-2000-7432-0532-098-01. My phone")
 
 	assert.Equal(t, "your account number [REDACTED:id] My phone", out)
-}
-
-func TestExtraLabelledValueBeatsIBANRule(t *testing.T) {
-	out := ExtraRedact("your account number FR72-2000-7432-0532-098-01. My phone is")
-
-	assert.Equal(t, "your account number [REDACTED:id] My phone is", out)
 }

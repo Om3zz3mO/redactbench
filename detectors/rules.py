@@ -27,8 +27,13 @@ RULES = {
     "intl_phone": r"\+\d{1,3}[ .\-]?\(?\d{2,5}\)?(?:[ .\-]?\d{2,5}){1,3}\b",
     # values that follow a field name; most must contain a digit
     "id_field": r"(?i)\b(?:customer\s+id|employee\s+id|account\s+(?:number|no\.?)"
-                r"|routing\s+number|medical\s+record\s+number)\b"
-                r"[\s:*|#]*(?:is\s+)?(?P<v>[A-Z0-9\-]*\d[A-Z0-9\-]*)",
+                r"|routing\s+number|medical\s+record\s+number|biometric\s+identifier"
+                r"|vehicle\s+(?:with\s+)?identifi(?:er|cation\s+number|ed\s+as)"
+                r"|license\s+plate|swift\s+(?:bic|code)|health\s+plan\s+beneficiary\s+number"
+                r"|certificate\s+(?:license\s+)?number|(?:driver'?s\s+)?license\s+number"
+                r"|device\s+identifier|national\s+id)\b"
+                r"[\s:*|#,]*(?:(?:is|of|as)\s+)?(?P<v>[A-Z0-9.\-]*\d[A-Z0-9.\-]*)",
+    "iban": r"\b(?:AD|AE|AL|AT|AZ|BA|BE|BG|BH|BR|BY|CH|CR|CY|CZ|DE|DK|DO|EE|EG|ES|FI|FO|FR|GB|GE|GI|GL|GR|GT|HR|HU|IE|IL|IQ|IS|IT|JO|KW|KZ|LB|LC|LI|LT|LU|LV|LY|MC|MD|ME|MK|MR|MT|MU|NL|NO|PK|PL|PS|PT|QA|RO|RS|SA|SC|SE|SI|SK|SM|ST|SV|TL|TN|TR|UA|VA|VG|XK)\d{2}(?:[ \-]?[A-Z0-9]{3,5}){3,7}\b",
     "api_key_field": r"(?i)\bapi[ _\-]key\b[\s:*|]*(?:is\s+)?(?P<v>[A-Za-z0-9_.\-]{20,})",
     "password_word": r"(?i)\bpassword\b[\s:*|]+(?:is\s+)?"
                      r"(?P<v>[^\s\"',;<>]*[0-9$@#!%^&][^\s\"',;<>]*)",

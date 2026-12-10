@@ -22,6 +22,7 @@ Add a line here when a change is finished, not when it is planned.
 
 - Go rules now run before NetBird's redactor. Before, NetBird could hide part of a number first (for example `+1 (709) 585-2348` became `+1 [REDACTED:phone]`), leaving the rest of the value unmatched.
 - Stop cookie rule matching inside its own marker
+- IBAN rule runs after labelled IDs and only for real IBAN country codes
 
 ### Parity (dev set)
 
@@ -42,6 +43,7 @@ First end-to-end version: measures NetBird's `RedactPII` and tests two ways to c
 - Web demo comparing NetBird's output with the improved pipeline.
 - Tests, GitHub Actions CI, setup script and a rules-only Dockerfile.
 - README with results and limitations.
+- ID labels for biometric, vehicle, plate, certificate, health plan, SWIFT, device and national IDs; IBAN rule
 
 ### Fixed
 

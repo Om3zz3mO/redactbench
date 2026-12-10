@@ -241,3 +241,54 @@ func TestExtraCookieDoesNotReachPastExistingMarker(t *testing.T) {
 
 	assert.Equal(t, in, ExtraRedact(in))
 }
+
+
+func TestExtraIDLabels(t *testing.T) {
+	cases := []struct{ in, want string }{
+		{"the biometric identifier is BIO-5748326198 and", "the biometric identifier is [REDACTED:id] and"},
+		{"vehicle identification number WP1XE24K39J012345 was", "vehicle identification number [REDACTED:id] was"},
+		{"license plate SGS-347K was brought in", "license plate [REDACTED:id] was brought in"},
+		{"with a swift bic of MJXKGB32STG for", "with a swift bic of [REDACTED:id] for"},
+		{"driver's license number of 13059500811 and", "driver's license number of [REDACTED:id] and"},
+		{"your account number, 789-123-456, is", "your account number, [REDACTED:id], is"},
+	}
+	for _, c := range cases {
+		assert.Equal(t, c.want, ExtraRedact(c.in))
+	}
+}
+
+func TestExtraIDLabelsIgnoreWordsWithoutValue(t *testing.T) {
+	cases := []string{
+		"the license plate was photographed",
+		"national id is required",
+		"the device identifier field is empty",
+	}
+	for _, in := range cases {
+		assert.Equal(t, in, ExtraRedact(in))
+	}
+}
+
+func TestExtraIBAN(t *testing.T) {
+	out := ExtraRedact("transfer to FR76-3000-6000-0123-4567 today")
+
+	assert.Equal(t, "transfer to [REDACTED:iban] today", out)
+}
+
+func TestExtraIBANIgnoresStandards(t *testing.T) {
+	in := "Follow ISO 27001 and ISO-9001 standards"
+
+	assert.Equal(t, in, ExtraRedact(in))
+}
+
+
+func TestExtraLabelledValueBeatsIBANRule(t *testing.T) {
+	out := ExtraRedact("your account number FR72-2000-7432-0532-098-01. My phone")
+
+	assert.Equal(t, "your account number [REDACTED:id] My phone", out)
+}
+
+func TestExtraLabelledValueBeatsIBANRule(t *testing.T) {
+	out := ExtraRedact("your account number FR72-2000-7432-0532-098-01. My phone is")
+
+	assert.Equal(t, "your account number [REDACTED:id] My phone is", out)
+}

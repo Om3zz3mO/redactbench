@@ -57,6 +57,15 @@ The same author wrote these prompts and the rules, knowing NetBird's gaps, so th
 - Rule timings add Go and Python time, so they are approximate. A Go port would need its own benchmark.
 - Presidio was not compared.
 
+## How to read the counts
+
+- **Recall** counts sensitive *items*. One record with ten passwords adds ten items.
+- **Records** are whole texts. Of 1,000 sampled records, 991 contain at least one
+  scored item, so "documents with a leak" is out of 991, not 1,000.
+- A record leaks if even one scored item is not fully hidden. A record can leak while
+  recall is high, because one missed item is enough.
+- Precision counts hidden *spans*, not records.
+
 ## Run it
 
 In a fresh Codespace:

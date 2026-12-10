@@ -6,29 +6,33 @@ This is an independent project, not affiliated with NetBird.
 
 ![Demo: NetBird output compared with the improved pipeline](docs/demo.png)
 
-## Results (held-out test set, 1,000 Nemotron-PII records)
+## Results (final run, 1,000 records not used for tuning)
 
-| Setup | Recall | Precision | F2 | Documents with a leak | Median time per record |
-|---|---|---|---|---|---|
-| NetBird `RedactPII` | 21.8% | 99.5% | 25.9% | 966 / 992 | 0.24 ms |
-| + 14 rules | 37.1% | 99.5% | 42.4% | 900 / 992 | 0.41 ms |
-| + rules + GLiNER (0.7) | 79.3% | 85.5% | 80.5% | 613 / 992 | 1.6 s |
+| Setup | Recall | Precision | Records with a leak | Median time |
+|---|---|---|---|---|
+| NetBird `RedactPII` | 21.3% | 99.4% | 966 / 994 | 0.21 ms |
+| + 14 rules (Python) | 43.5% | 99.5% | 823 / 994 | 0.41 ms |
+| + 14 rules (Go) | 43.5% | 99.5% | 824 / 994 | 0.73 ms |
+| + rules + GLiNER (0.7) | 85.5% | 85.8% | 460 / 994 | 1.5 s |
 
 | Recall by group | NetBird | + rules | + GLiNER |
 |---|---|---|---|
-| Names, usernames, birth dates | 0.1% | 0.1% | 91.1% |
-| Contact details | 71.5% | 77.9% | 93.3% |
-| Personal IDs | 14.6% | 50.7% | 51.2% |
-| Financial and government IDs | 25.0% | 56.5% | 56.5% |
-| Sensitive traits | 0.0% | 0.0% | 79.4% |
-| Secrets | 6.4% | 68.5% | 69.7% |
-| Network addresses | 28.9% | 64.2% | 82.3% |
+| Names and identity | 0.1% | 0.1% | 89.9% |
+| Contact details | 73.7% | 73.7% | 94.3% |
+| Personal IDs | 13.0% | 85.4% | 85.9% |
+| Financial and government IDs | 25.2% | 72.6% | 73.0% |
+| Sensitive traits | 0.0% | 0.0% | 80.1% |
+| Secrets | 1.5% | 62.0% | 62.4% |
+| Network addresses | 33.3% | 67.1% | 76.1% |
+
+Go is not faster than Python here: it adds about 0.5 ms to the median. Timings are from
+two Codespace cores.
 
 ## Takeaways
 
-- Rules raise recall by 15 points with unchanged precision and well under 1 ms. They are the candidate for the request path.
+- Rules raise recall by about 22 points with unchanged precision, at under 1 ms in Python and about 0.7 ms in Go. They are the candidate for the request path.
 - GLiNER finds names and sensitive traits that these rules do not, but on 2 CPU cores it is too slow for every request. It suits background cleanup of stored logs.
-- Even the best setup leaves something exposed in 62% of documents that contain sensitive data. It is not a compliance guarantee.
+- Even the best setup (rules plus the model) leaves something exposed in 46% of records that contain sensitive data. It is not a compliance guarantee.
 
 ## Method
 
@@ -54,7 +58,8 @@ The same author wrote these prompts and the rules, knowing NetBird's gaps, so th
 - All data is synthetic and English.
 - Precision is an estimate: hiding unlabelled sensitive text counts as a false hit.
 - The rules only add redactions, so NetBird's own false hits (such as long order numbers read as phones) remain.
-- Rule timings add Go and Python time, so they are approximate. A Go port would need its own benchmark.
+- Values written with spaces, such as spaced IBANs, can leave their last digits.
+- Timings come from two Codespace cores and are only indicative.
 - Presidio was not compared.
 
 ## How to read the counts

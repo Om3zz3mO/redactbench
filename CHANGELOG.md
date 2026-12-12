@@ -12,6 +12,7 @@ Add a line here when a change is finished, not when it is planned.
 - `SECURITY.md`, `CONTRIBUTING.md` and a Dependabot configuration.
 - CI now builds the Go rules, checks formatting, and runs NetBird's package tests together with ours.
 - README sections for the repo layout and the Go rules.
+- Development-set results (`eval/dev_results.txt`): baseline, Python rules, Go rules and the parity check, with the commit they came from.
 
 ### Changed
 

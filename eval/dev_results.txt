@@ -1,0 +1,65 @@
+RedactBench development-set results
+date:           2026-12-12
+redactbench:    5a8e496
+netbird commit: 546e65792a409d96fd34662950d2cec014f5a111
+records:        1000 (development set, seed 42)
+
+== netbird (baseline)
+group            items   recall
+identity          1273     0.0%
+contact           1111    63.3%
+personal_id        863    12.1%
+financial_gov      414    22.7%
+secret             307     2.3%
+network            299    30.1%
+sensitive          224     0.0%
+
+recall 22.2%  precision 97.9%  F2 26.3%
+false hits 23
+documents with a leak 954/991
+latency p50 249 us  p99 1151 us
+
+== rules (python)
+group            items   recall
+identity          1273     0.0%
+contact           1111    69.5%
+personal_id        863    76.6%
+financial_gov      414    66.4%
+secret             307    66.4%
+network            299    67.6%
+sensitive          224     0.0%
+
+recall 47.1%  precision 98.6%  F2 52.6%
+false hits 30
+documents with a leak 798/991
+latency p50 480 us  p99 2459 us
+
+== rules (go)
+group            items   recall
+identity          1273     0.0%
+contact           1111    69.5%
+personal_id        863    76.2%
+financial_gov      414    66.4%
+secret             307    66.4%
+network            299    67.6%
+sensitive          224     0.0%
+
+recall 47.0%  precision 98.6%  F2 52.5%
+false hits 30
+documents with a leak 798/991
+latency p50 798 us  p99 3868 us
+
+== parity: python vs go
+records 1000: identical 992, differ 8, could not align 0
+
+Go hides, Python does not: 0
+
+Python hides, Go does not: 8
+   'dentifier 490154203237518>> <<was registered '
+   'dentifier 490154203237518>> <<reported the is'
+   'an beneficiary number 593>> 627 1844<< was used to ve'
+   'an beneficiary number 245>> 876 9412<< for years and '
+   ' FR76-3000-6000-0123-4567>> <<has been succes'
+   'g the account number FR72>> 3000 6000 0100 0000 0012<< 34. This ensur'
+   'unt number 523-8571234567>> <<at the bank rou'
+   'n Beneficiary Number: 897>> 231 4572<<\n\n**Specimen De'

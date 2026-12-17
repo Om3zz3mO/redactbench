@@ -8,7 +8,7 @@ RUN git init -q /nb && cd /nb \
  && sed '/^\/\/go:build ignore$/d' /src/main.go > proxy/redactcli/main.go \
  && CGO_ENABLED=0 go build -o /redactcli ./proxy/redactcli
 
-FROM python:3.14-slim
+FROM python:3.15-slim
 WORKDIR /app
 COPY requirements-ci.txt .
 RUN pip install --no-cache-dir -r requirements-ci.txt
